@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ATM Dashboard</title>
+</head>
+<body>
+
+<h2>ATM DASHBOARD 🚀</h2>
+
+<h3>Balance: ₹{{ balance }}</h3>
+
+<hr>
+
+<form action="/withdraw" method="post">
+    <input type="number" name="amount" placeholder="Withdraw Amount" required>
+    <button type="submit">Withdraw</button>
+</form>
+
+<br>
+
+<form action="/deposit" method="post">
+    <input type="number" name="amount" placeholder="Deposit Amount" required>
+    <button type="submit">Deposit</button>
+</form>
+
+<hr>
+
+<h3>Transaction History</h3>
+
+<ul>
+    {% for t in transactions %}
+        <li>{{ t }}</li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+<form action="/logout" method="get">
+    <button type="submit">Logout</button>
+</form>
+
+</body>
+</html>
